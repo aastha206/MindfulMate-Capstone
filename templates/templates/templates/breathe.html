@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head><title>Breathing Exercise</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+<style>
+.breathe-circle { width: 200px; height: 200px; border-radius: 50%; margin: 50px auto; transition: all 3s; }
+.inhale { background: #4CAF50; transform: scale(1.2); }
+.exhale { background: #2196F3; transform: scale(0.8); }
+</style>
+</head>
+<body class="bg-light">
+<div class="container mt-5 text-center">
+    <h1><i class="fas fa-lungs"></i> 4-7-8 Breathing</h1>
+    <p class="lead">Calm your mind in 60 seconds</p>
+    
+    <div id="breatheCircle" class="breathe-circle bg-primary"></div>
+    
+    <div class="mt-4">
+        <h3 id="instruction">Click Start</h3>
+        <button onclick="startBreathing()" class="btn btn-success btn-lg">Start Breathing</button>
+    </div>
+    
+    <a href="{{ url_for('dashboard') }}" class="btn btn-secondary mt-3">← Back</a>
+</div>
+
+<script>
+let breathing = false;
+function startBreathing() {
+    breathing = true;
+    breathe();
+}
+function breathe() {
+    if (!breathing) return;
+    
+    // Inhale
+    document.getElementById('breatheCircle').className = 'breathe-circle inhale';
+    document.getElementById('instruction').innerText = 'Inhale (4s)';
+    setTimeout(() => {
+        // Hold
+        document.getElementById('instruction').innerText = 'Hold (7s)';
+        setTimeout(() => {
+            // Exhale
+            document.getElementById('breatheCircle').className = 'breathe-circle exhale';
+            document.getElementById('instruction').innerText = 'Exhale (8s)';
+            setTimeout(() => {
+                if (breathing) breathe();
+            }, 8000);
+        }, 7000);
+    }, 4000);
+}
+</script>
+</body>
+</html>

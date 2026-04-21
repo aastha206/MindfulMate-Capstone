@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html>
+<head><title>AI Insights</title>
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+</head>
+<body class="bg-light">
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-md-8">
+            <div class="card">
+                <div class="card-header"><h3><i class="fas fa-robot"></i> AI Mental Health Insights</h3></div>
+                <div class="card-body">
+                    <div class="alert alert-info">
+                        <h4>{{ insight }}</h4>
+                    </div>
+                    <h6>Recent Entries:</h6>
+                    {% for entry in entries[-5:] %}
+                    <div class="border p-2 mb-2 rounded">
+                        <strong>{{ entry.mood.title() }}</strong> - {{ entry.date.strftime('%b %d') }}<br>
+                        <small>"{{ entry.journal[:50] }}..."</small>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+        </div>
+    </div>
+    <a href="{{ url_for('dashboard') }}" class="btn btn-primary mt-3">← Dashboard</a>
+</div>
+</body>
+</html>
